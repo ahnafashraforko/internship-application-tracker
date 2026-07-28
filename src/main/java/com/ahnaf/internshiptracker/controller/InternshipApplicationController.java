@@ -39,4 +39,27 @@ public class InternshipApplicationController {
 
         return service.createApplication(application);
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<InternshipApplication> updateApplication(
+            @PathVariable Long id,
+            @Valid @RequestBody InternshipApplication updatedApplication) {
+
+        return service.updateApplication(id, updatedApplication)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteApplication(
+            @PathVariable Long id) {
+
+        boolean deleted = service.deleteApplication(id);
+
+        if (!deleted) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.noContent().build();
+    }
 }

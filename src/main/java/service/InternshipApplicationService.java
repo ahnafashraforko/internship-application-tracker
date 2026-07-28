@@ -29,4 +29,40 @@ public class InternshipApplicationService {
             InternshipApplication application) {
         return repository.save(application);
     }
+
+    public Optional<InternshipApplication> updateApplication(
+            Long id,
+            InternshipApplication updatedApplication) {
+
+        return repository.findById(id)
+                .map(existingApplication -> {
+                    existingApplication.setCompanyName(
+                            updatedApplication.getCompanyName());
+                    existingApplication.setPositionTitle(
+                            updatedApplication.getPositionTitle());
+                    existingApplication.setLocation(
+                            updatedApplication.getLocation());
+                    existingApplication.setApplicationDate(
+                            updatedApplication.getApplicationDate());
+                    existingApplication.setDeadline(
+                            updatedApplication.getDeadline());
+                    existingApplication.setStatus(
+                            updatedApplication.getStatus());
+                    existingApplication.setJobLink(
+                            updatedApplication.getJobLink());
+                    existingApplication.setNotes(
+                            updatedApplication.getNotes());
+
+                    return repository.save(existingApplication);
+                });
+    }
+
+    public boolean deleteApplication(Long id) {
+        if (!repository.existsById(id)) {
+            return false;
+        }
+
+        repository.deleteById(id);
+        return true;
+    }
 }
