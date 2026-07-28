@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Internship Application Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Internship Application Tracker</h1>
+        <p>Track applications, deadlines, and interview progress.</p>
+
+        <section>
+            <h2>Add Application</h2>
+
+            <form id="application-form">
+                <label for="companyName">Company name</label>
+                <input
+                    type="text"
+                    id="companyName"
+                    required
+                >
+
+                <label for="positionTitle">Position title</label>
+                <input
+                    type="text"
+                    id="positionTitle"
+                    required
+                >
+
+                <label for="location">Location</label>
+                <input
+                    type="text"
+                    id="location"
+                >
+
+                <label for="applicationDate">Application date</label>
+                <input
+                    type="date"
+                    id="applicationDate"
+                >
+
+                <label for="deadline">Deadline</label>
+                <input
+                    type="date"
+                    id="deadline"
+                >
+
+                <label for="status">Status</label>
+                <select id="status">
+                    <option value="PLANNING_TO_APPLY">Planning to apply</option>
+                    <option value="APPLIED">Applied</option>
+                    <option value="ONLINE_ASSESSMENT">Online assessment</option>
+                    <option value="INTERVIEW">Interview</option>
+                    <option value="OFFER">Offer</option>
+                    <option value="REJECTED">Rejected</option>
+                    <option value="WITHDRAWN">Withdrawn</option>
+                </select>
+
+                <label for="jobLink">Job link</label>
+                <input
+                    type="url"
+                    id="jobLink"
+                >
+
+                <label for="notes">Notes</label>
+                <textarea
+                    id="notes"
+                    rows="4"
+                ></textarea>
+
+                <button type="submit">
+                    Add application
+                </button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Applications</h2>
+
+            <div id="message"></div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Position</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Deadline</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applications-table-body">
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
