@@ -93,3 +93,47 @@ th {
         padding: 8px;
     }
 }
+
+/* Paste the new dashboard and filter styles below this line */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.dashboard div {
+    background: #f4f6f8;
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.dashboard strong {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.dashboard span {
+    font-size: 14px;
+    color: #555;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+}

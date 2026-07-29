@@ -5,7 +5,16 @@ const tableBody = document.getElementById("applications-table-body");
 const message = document.getElementById("message");
 const submitButton = form.querySelector('button[type="submit"]');
 
+const searchInput = document.getElementById("search-input");
+const statusFilter = document.getElementById("status-filter");
+
+const totalCount = document.getElementById("total-count");
+const interviewCount = document.getElementById("interview-count");
+const offerCount = document.getElementById("offer-count");
+const rejectedCount = document.getElementById("rejected-count");
+
 let editingId = null;
+let allApplications = [];
 
 async function loadApplications() {
     try {
@@ -15,35 +24,74 @@ async function loadApplications() {
             throw new Error("Could not load applications.");
         }
 
-        const applications = await response.json();
+        allApplications = await response.json();
 
-        tableBody.innerHTML = "";
-
-        applications.forEach(application => {
-            const row = document.createElement("tr");
-
-            row.innerHTML = `
-                <td>${application.companyName}</td>
-                <td>${application.positionTitle}</td>
-                <td>${application.location || "-"}</td>
-                <td>${application.status}</td>
-                <td>${application.deadline || "-"}</td>
-                <td>
-                    <button onclick="startEdit(${application.id})">
-                        Edit
-                    </button>
-
-                    <button onclick="deleteApplication(${application.id})">
-                        Delete
-                    </button>
-                </td>
-            `;
-
-            tableBody.appendChild(row);
-        });
+        updateDashboard();
+        displayApplications();
     } catch (error) {
         message.textContent = error.message;
     }
+}
+
+function displayApplications() {
+    const searchText = searchInput.value.toLowerCase().trim();
+    const selectedStatus = statusFilter.value;
+
+    const filteredApplications = allApplications.filter(application => {
+        const companyName = application.companyName.toLowerCase();
+        const positionTitle = application.positionTitle.toLowerCase();
+
+        const matchesSearch =
+            companyName.includes(searchText) ||
+            positionTitle.includes(searchText);
+
+        const matchesStatus =
+            selectedStatus === "ALL" ||
+            application.status === selectedStatus;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    tableBody.innerHTML = "";
+
+    filteredApplications.forEach(application => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${application.companyName}</td>
+            <td>${application.positionTitle}</td>
+            <td>${application.location || "-"}</td>
+            <td>${application.status}</td>
+            <td>${application.deadline || "-"}</td>
+            <td>
+                <button onclick="startEdit(${application.id})">
+                    Edit
+                </button>
+
+                <button onclick="deleteApplication(${application.id})">
+                    Delete
+                </button>
+            </td>
+        `;
+
+        tableBody.appendChild(row);
+    });
+}
+
+function updateDashboard() {
+    totalCount.textContent = allApplications.length;
+
+    interviewCount.textContent = allApplications.filter(
+        application => application.status === "INTERVIEW"
+    ).length;
+
+    offerCount.textContent = allApplications.filter(
+        application => application.status === "OFFER"
+    ).length;
+
+    rejectedCount.textContent = allApplications.filter(
+        application => application.status === "REJECTED"
+    ).length;
 }
 
 form.addEventListener("submit", async event => {
@@ -63,6 +111,7 @@ form.addEventListener("submit", async event => {
     };
 
     const isEditing = editingId !== null;
+
     const requestUrl = isEditing
         ? `${API_URL}/${editingId}`
         : API_URL;
@@ -179,5 +228,8 @@ async function deleteApplication(id) {
         message.textContent = error.message;
     }
 }
+
+searchInput.addEventListener("input", displayApplications);
+statusFilter.addEventListener("change", displayApplications);
 
 loadApplications();
