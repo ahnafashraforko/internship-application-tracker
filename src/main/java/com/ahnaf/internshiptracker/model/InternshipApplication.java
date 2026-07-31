@@ -13,11 +13,11 @@ public class InternshipApplication {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
-    private String companyName;
+    @NotBlank(message = "Company name is required")
+private String companyName;
 
-    @NotBlank
-    private String positionTitle;
+@NotBlank(message = "Position title is required")
+private String positionTitle;
 
     private String location;
     private LocalDate applicationDate;
