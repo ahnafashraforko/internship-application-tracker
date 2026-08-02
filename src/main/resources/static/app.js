@@ -53,7 +53,18 @@ function displayApplications() {
     });
 
     tableBody.innerHTML = "";
+    if (filteredApplications.length === 0) {
+    const row = document.createElement("tr");
 
+    row.innerHTML = `
+        <td colspan="6">
+            No applications found.
+        </td>
+    `;
+
+    tableBody.appendChild(row);
+    return;
+       }
     filteredApplications.forEach(application => {
         const row = document.createElement("tr");
 
@@ -97,17 +108,39 @@ function updateDashboard() {
 form.addEventListener("submit", async event => {
     event.preventDefault();
 
+    const companyName =
+        document.getElementById("companyName").value.trim();
+
+    const positionTitle =
+        document.getElementById("positionTitle").value.trim();
+
+    if (companyName === "" && positionTitle === "") {
+        message.textContent =
+            "Company name and position title are required.";
+        return;
+    }
+
+    if (companyName === "") {
+        message.textContent = "Company name is required.";
+        return;
+    }
+
+    if (positionTitle === "") {
+        message.textContent = "Position title is required.";
+        return;
+    }
+
     const application = {
-        companyName: document.getElementById("companyName").value,
-        positionTitle: document.getElementById("positionTitle").value,
-        location: document.getElementById("location").value,
+        companyName: companyName,
+        positionTitle: positionTitle,
+        location: document.getElementById("location").value.trim(),
         applicationDate:
             document.getElementById("applicationDate").value || null,
         deadline:
             document.getElementById("deadline").value || null,
         status: document.getElementById("status").value,
-        jobLink: document.getElementById("jobLink").value,
-        notes: document.getElementById("notes").value
+        jobLink: document.getElementById("jobLink").value.trim(),
+        notes: document.getElementById("notes").value.trim()
     };
 
     const isEditing = editingId !== null;

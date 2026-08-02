@@ -14,22 +14,43 @@ body {
     margin: 40px auto;
 }
 
-h1,
+h1 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
 h2 {
     margin-top: 0;
+    margin-bottom: 18px;
 }
 
 section {
-    background: white;
+    background-color: white;
     padding: 24px;
     margin-bottom: 24px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.11);
 }
 
 form {
     display: grid;
-    gap: 12px;
+    gap: 14px;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: -7px;
 }
 
 input,
@@ -43,22 +64,72 @@ input,
 select,
 textarea {
     width: 100%;
-    padding: 10px;
+    padding: 11px 12px;
     border: 1px solid #c8cdd2;
-    border-radius: 6px;
+    border-radius: 7px;
+    background-color: white;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #888;
+    background-color: #fafbfc;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #444;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(34, 34, 34, 0.12);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
 }
 
 button {
-    padding: 12px 18px;
+    padding: 11px 16px;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
-    background: #222;
+    background-color: #222;
     color: white;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.15s ease,
+        box-shadow 0.25s ease;
 }
 
 button:hover {
-    opacity: 0.9;
+    background-color: #444;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    background-color: #111;
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(34, 34, 34, 0.25);
+    outline-offset: 2px;
+}
+
+form button[type="submit"] {
+    width: fit-content;
+    min-width: 170px;
 }
 
 table {
@@ -72,29 +143,41 @@ td {
     padding: 12px;
     border-bottom: 1px solid #ddd;
     text-align: left;
+    vertical-align: middle;
 }
 
 th {
-    background: #f0f2f4;
+    background-color: #f0f2f4;
+}
+
+tbody tr {
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #edf1f5;
+}
+
+td button {
+    padding: 8px 12px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+}
+
+td[colspan="6"] {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    font-style: italic;
 }
 
 #message {
+    min-height: 24px;
     margin: 12px 0;
     font-weight: bold;
 }
-
-@media (max-width: 700px) {
-    table {
-        font-size: 14px;
-    }
-
-    th,
-    td {
-        padding: 8px;
-    }
-}
-
-/* Paste the new dashboard and filter styles below this line */
 
 .dashboard {
     display: grid;
@@ -104,10 +187,26 @@ th {
 }
 
 .dashboard div {
-    background: #f4f6f8;
-    padding: 16px;
-    border-radius: 8px;
+    background-color: #f4f6f8;
+    padding: 18px;
+    border-radius: 9px;
     text-align: center;
+    border: 1px solid #e2e5e8;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.dashboard div:hover {
+    background-color: #e7ebef;
+    transform: translateY(-4px);
+    box-shadow: 0 7px 16px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard div:active {
+    transform: translateY(0) scale(0.98);
 }
 
 .dashboard strong {
@@ -128,12 +227,51 @@ th {
     margin-bottom: 16px;
 }
 
+input[type="date"] {
+    cursor: pointer;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    background-color: #e9edf1;
+}
+
 @media (max-width: 700px) {
+    .container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    section {
+        padding: 18px;
+    }
+
     .dashboard {
         grid-template-columns: repeat(2, 1fr);
     }
 
     .filters {
         grid-template-columns: 1fr;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        white-space: nowrap;
+    }
+
+    form button[type="submit"] {
+        width: 100%;
     }
 }
