@@ -4,6 +4,8 @@ const form = document.getElementById("application-form");
 const tableBody = document.getElementById("applications-table-body");
 const message = document.getElementById("message");
 const submitButton = form.querySelector('button[type="submit"]');
+const cancelEditButton =
+    document.getElementById("cancel-edit-button");
 
 const searchInput = document.getElementById("search-input");
 const statusFilter = document.getElementById("status-filter");
@@ -53,18 +55,20 @@ function displayApplications() {
     });
 
     tableBody.innerHTML = "";
+
     if (filteredApplications.length === 0) {
-    const row = document.createElement("tr");
+        const row = document.createElement("tr");
 
-    row.innerHTML = `
-        <td colspan="6">
-            No applications found.
-        </td>
-    `;
+        row.innerHTML = `
+            <td colspan="6">
+                No applications found.
+            </td>
+        `;
 
-    tableBody.appendChild(row);
-    return;
-       }
+        tableBody.appendChild(row);
+        return;
+    }
+
     filteredApplications.forEach(application => {
         const row = document.createElement("tr");
 
@@ -163,16 +167,30 @@ form.addEventListener("submit", async event => {
         });
 
         if (!response.ok) {
-            throw new Error(
-                isEditing
-                    ? "Could not update application."
-                    : "Could not add application."
-            );
+            let errorMessage = isEditing
+                ? "Could not update application."
+                : "Could not add application.";
+
+            try {
+                const errorData = await response.json();
+
+                const backendMessages =
+                    Object.values(errorData).join(" ");
+
+                if (backendMessages) {
+                    errorMessage = backendMessages;
+                }
+            } catch {
+                // Use the default error message.
+            }
+
+            throw new Error(errorMessage);
         }
 
         form.reset();
         editingId = null;
         submitButton.textContent = "Add application";
+        cancelEditButton.hidden = true;
 
         message.textContent = isEditing
             ? "Application updated successfully."
@@ -221,6 +239,7 @@ async function startEdit(id) {
             application.notes || "";
 
         submitButton.textContent = "Update application";
+        cancelEditButton.hidden = false;
         message.textContent = "Editing application.";
 
         window.scrollTo({
@@ -231,6 +250,14 @@ async function startEdit(id) {
         message.textContent = error.message;
     }
 }
+
+cancelEditButton.addEventListener("click", () => {
+    editingId = null;
+    form.reset();
+    submitButton.textContent = "Add application";
+    cancelEditButton.hidden = true;
+    message.textContent = "Editing cancelled.";
+});
 
 async function deleteApplication(id) {
     const confirmed = confirm("Delete this application?");
@@ -252,6 +279,7 @@ async function deleteApplication(id) {
             editingId = null;
             form.reset();
             submitButton.textContent = "Add application";
+            cancelEditButton.hidden = true;
         }
 
         message.textContent = "Application deleted successfully.";

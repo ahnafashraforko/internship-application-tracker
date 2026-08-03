@@ -52,13 +52,33 @@
 
                 <label for="status">Status</label>
                 <select id="status">
-                    <option value="PLANNING_TO_APPLY">Planning to apply</option>
-                    <option value="APPLIED">Applied</option>
-                    <option value="ONLINE_ASSESSMENT">Online assessment</option>
-                    <option value="INTERVIEW">Interview</option>
-                    <option value="OFFER">Offer</option>
-                    <option value="REJECTED">Rejected</option>
-                    <option value="WITHDRAWN">Withdrawn</option>
+                    <option value="PLANNING_TO_APPLY">
+                        Planning to apply
+                    </option>
+
+                    <option value="APPLIED">
+                        Applied
+                    </option>
+
+                    <option value="ONLINE_ASSESSMENT">
+                        Online assessment
+                    </option>
+
+                    <option value="INTERVIEW">
+                        Interview
+                    </option>
+
+                    <option value="OFFER">
+                        Offer
+                    </option>
+
+                    <option value="REJECTED">
+                        Rejected
+                    </option>
+
+                    <option value="WITHDRAWN">
+                        Withdrawn
+                    </option>
                 </select>
 
                 <label for="jobLink">Job link</label>
@@ -73,9 +93,19 @@
                     rows="4"
                 ></textarea>
 
-                <button type="submit">
-                    Add application
-                </button>
+                <div class="form-actions">
+                    <button type="submit">
+                        Add application
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-edit-button"
+                        hidden
+                    >
+                        Cancel editing
+                    </button>
+                </div>
             </form>
         </section>
 
@@ -83,53 +113,70 @@
             <h2>Applications</h2>
 
             <div id="message"></div>
-            <section>
-    <h2>Applications</h2>
 
-    <div id="message"></div>
+            <div class="dashboard">
+                <div>
+                    <strong id="total-count">0</strong>
+                    <span>Total applications</span>
+                </div>
 
-    <div class="dashboard">
-        <div>
-            <strong id="total-count">0</strong>
-            <span>Total applications</span>
-        </div>
+                <div>
+                    <strong id="interview-count">0</strong>
+                    <span>Interviews</span>
+                </div>
 
-        <div>
-            <strong id="interview-count">0</strong>
-            <span>Interviews</span>
-        </div>
+                <div>
+                    <strong id="offer-count">0</strong>
+                    <span>Offers</span>
+                </div>
 
-        <div>
-            <strong id="offer-count">0</strong>
-            <span>Offers</span>
-        </div>
+                <div>
+                    <strong id="rejected-count">0</strong>
+                    <span>Rejected</span>
+                </div>
+            </div>
 
-        <div>
-            <strong id="rejected-count">0</strong>
-            <span>Rejected</span>
-        </div>
-    </div>
+            <div class="filters">
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search by company or position"
+                >
 
-    <div class="filters">
-        <input
-            type="text"
-            id="search-input"
-            placeholder="Search by company or position"
-        >
+                <select id="status-filter">
+                    <option value="ALL">
+                        All statuses
+                    </option>
 
-        <select id="status-filter">
-            <option value="ALL">All statuses</option>
-            <option value="PLANNING_TO_APPLY">Planning to apply</option>
-            <option value="APPLIED">Applied</option>
-            <option value="ONLINE_ASSESSMENT">Online assessment</option>
-            <option value="INTERVIEW">Interview</option>
-            <option value="OFFER">Offer</option>
-            <option value="REJECTED">Rejected</option>
-            <option value="WITHDRAWN">Withdrawn</option>
-        </select>
-    </div>
+                    <option value="PLANNING_TO_APPLY">
+                        Planning to apply
+                    </option>
 
-    <table>
+                    <option value="APPLIED">
+                        Applied
+                    </option>
+
+                    <option value="ONLINE_ASSESSMENT">
+                        Online assessment
+                    </option>
+
+                    <option value="INTERVIEW">
+                        Interview
+                    </option>
+
+                    <option value="OFFER">
+                        Offer
+                    </option>
+
+                    <option value="REJECTED">
+                        Rejected
+                    </option>
+
+                    <option value="WITHDRAWN">
+                        Withdrawn
+                    </option>
+                </select>
+            </div>
 
             <table>
                 <thead>
