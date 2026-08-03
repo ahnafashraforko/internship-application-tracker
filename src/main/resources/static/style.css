@@ -2,45 +2,106 @@
     box-sizing: border-box;
 }
 
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 body {
     margin: 0;
+    min-height: 100vh;
     font-family: Arial, sans-serif;
-    background: #f4f6f8;
-    color: #222;
+    color: #1f2937;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(96, 165, 250, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(139, 92, 246, 0.30),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #dbeafe,
+            #f8fafc,
+            #ede9fe
+        );
+
+    background-attachment: fixed;
 }
 
 .container {
     width: min(1100px, 92%);
     margin: 40px auto;
+    animation: pageFadeIn 0.8s ease;
 }
 
 h1 {
     margin-top: 0;
-    margin-bottom: 24px;
+    margin-bottom: 12px;
     text-align: center;
+    color: #172033;
+    font-size: clamp(30px, 5vw, 46px);
+}
+
+.container > p {
+    margin-top: 0;
+    margin-bottom: 28px;
+    text-align: center;
+    color: #475569;
+    font-size: 17px;
 }
 
 h2 {
     margin-top: 0;
     margin-bottom: 18px;
+    color: #172033;
 }
 
 section {
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.92);
     padding: 24px;
     margin-bottom: 24px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    backdrop-filter: blur(10px);
+
+    animation: cardFadeIn 0.7s ease;
 
     transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        background-color 0.25s ease;
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
 }
 
 section:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.11);
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18);
 }
 
 form {
@@ -49,8 +110,9 @@ form {
 }
 
 label {
-    font-weight: 600;
     margin-bottom: -7px;
+    font-weight: 600;
+    color: #273449;
 }
 
 input,
@@ -64,31 +126,34 @@ input,
 select,
 textarea {
     width: 100%;
-    padding: 11px 12px;
+    padding: 12px 13px;
     border: 1px solid #c8cdd2;
-    border-radius: 7px;
-    background-color: white;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.96);
+    color: #1f2937;
 
     transition:
         border-color 0.25s ease,
         box-shadow 0.25s ease,
-        background-color 0.25s ease;
+        background-color 0.25s ease,
+        transform 0.2s ease;
 }
 
 input:hover,
 select:hover,
 textarea:hover {
-    border-color: #888;
-    background-color: #fafbfc;
+    border-color: #64748b;
+    background-color: white;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    border-color: #444;
+    border-color: #2563eb;
     background-color: white;
-    box-shadow: 0 0 0 3px rgba(34, 34, 34, 0.12);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    transform: translateY(-1px);
 }
 
 textarea {
@@ -96,68 +161,89 @@ textarea {
     resize: vertical;
 }
 
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
 button {
-    padding: 11px 16px;
+    padding: 11px 17px;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     cursor: pointer;
-    background-color: #222;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
     color: white;
+    font-weight: 600;
 
     transition:
-        background-color 0.25s ease,
         transform 0.15s ease,
-        box-shadow 0.25s ease;
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
 }
 
 button:hover {
-    background-color: #444;
+    filter: brightness(1.12);
     transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 7px 16px rgba(37, 99, 235, 0.3);
 }
 
 button:active {
-    background-color: #111;
-    transform: translateY(1px) scale(0.98);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transform: translateY(1px) scale(0.97);
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
 }
 
 button:focus-visible {
-    outline: 3px solid rgba(34, 34, 34, 0.25);
-    outline-offset: 2px;
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 3px;
+}
+
+button[hidden] {
+    display: none;
+}
+
+#cancel-edit-button {
+    background: linear-gradient(135deg, #64748b, #475569);
+}
+
+#cancel-edit-button:hover {
+    box-shadow: 0 7px 16px rgba(71, 85, 105, 0.3);
 }
 
 form button[type="submit"] {
-    width: fit-content;
     min-width: 170px;
 }
 
 table {
     width: 100%;
-    border-collapse: collapse;
     margin-top: 16px;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 10px;
 }
 
 th,
 td {
-    padding: 12px;
-    border-bottom: 1px solid #ddd;
+    padding: 13px 12px;
+    border-bottom: 1px solid #dbe1e8;
     text-align: left;
     vertical-align: middle;
 }
 
 th {
-    background-color: #f0f2f4;
+    background-color: #e8edf4;
+    color: #1e293b;
 }
 
 tbody tr {
     transition:
-        background-color 0.2s ease,
+        background-color 0.22s ease,
         transform 0.2s ease;
 }
 
 tbody tr:hover {
-    background-color: #edf1f5;
+    background-color: #edf4ff;
 }
 
 td button {
@@ -166,17 +252,26 @@ td button {
     margin-bottom: 4px;
 }
 
+td button:last-child {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+td button:last-child:hover {
+    box-shadow: 0 7px 16px rgba(220, 38, 38, 0.28);
+}
+
 td[colspan="6"] {
+    padding: 34px;
     text-align: center;
-    padding: 30px;
-    color: #666;
+    color: #64748b;
     font-style: italic;
 }
 
 #message {
     min-height: 24px;
     margin: 12px 0;
-    font-weight: bold;
+    font-weight: 600;
+    color: #1d4ed8;
 }
 
 .dashboard {
@@ -187,22 +282,28 @@ td[colspan="6"] {
 }
 
 .dashboard div {
-    background-color: #f4f6f8;
-    padding: 18px;
-    border-radius: 9px;
+    padding: 19px;
+    border: 1px solid #dbe4ee;
+    border-radius: 11px;
     text-align: center;
-    border: 1px solid #e2e5e8;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(239, 246, 255, 0.95),
+            rgba(248, 250, 252, 0.95)
+        );
 
     transition:
-        background-color 0.25s ease,
         transform 0.25s ease,
-        box-shadow 0.25s ease;
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .dashboard div:hover {
-    background-color: #e7ebef;
-    transform: translateY(-4px);
-    box-shadow: 0 7px 16px rgba(0, 0, 0, 0.12);
+    border-color: #93c5fd;
+    transform: translateY(-5px);
+    box-shadow: 0 9px 20px rgba(37, 99, 235, 0.15);
 }
 
 .dashboard div:active {
@@ -211,13 +312,14 @@ td[colspan="6"] {
 
 .dashboard strong {
     display: block;
-    font-size: 28px;
     margin-bottom: 6px;
+    font-size: 30px;
+    color: #1d4ed8;
 }
 
 .dashboard span {
     font-size: 14px;
-    color: #555;
+    color: #475569;
 }
 
 .filters {
@@ -232,23 +334,37 @@ input[type="date"] {
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
-    cursor: pointer;
     padding: 5px;
     border-radius: 4px;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator:hover {
-    background-color: #e9edf1;
+    background-color: #dbeafe;
+    transform: scale(1.08);
 }
 
 @media (max-width: 700px) {
+    body {
+        background-attachment: scroll;
+    }
+
     .container {
         width: 95%;
         margin: 20px auto;
     }
 
+    h1 {
+        font-size: 31px;
+    }
+
     section {
         padding: 18px;
+        border-radius: 12px;
     }
 
     .dashboard {
@@ -259,6 +375,16 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
         grid-template-columns: 1fr;
     }
 
+    .form-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions button,
+    form button[type="submit"] {
+        width: 100%;
+    }
+
     table {
         display: block;
         overflow-x: auto;
@@ -267,11 +393,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
     th,
     td {
-        padding: 8px;
+        padding: 9px;
         white-space: nowrap;
-    }
-
-    form button[type="submit"] {
-        width: 100%;
     }
 }
