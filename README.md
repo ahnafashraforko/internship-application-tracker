@@ -4,6 +4,11 @@ A full-stack web application for tracking internship and job applications.
 
 The application allows users to save application details, update progress, search and filter applications, and monitor important statistics such as interviews, offers, and rejections.
 
+
+## Screenshot
+
+![Internship Application Tracker](internship-tracker.png)
+
 ## Features
 
 - Add internship and job applications
